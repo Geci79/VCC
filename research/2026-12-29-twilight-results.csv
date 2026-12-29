@@ -1,0 +1,7 @@
+test,replies,attempts,twilight_voltage_be_min,twilight_voltage_be_max,day_night_raw,status
+locked_ignition_off,0,12,,,,observed
+locked_ignition_II,12,12,4.775,4.780,00,observed
+locked_ignition_I,12,12,4.775,4.775,00,observed
+unlocked_ignition_off,12,12,4.775,4.775,00,observed
+unlocked_ignition_off_repeat,12,12,4.775,4.780,00,observed
+locked_approach_active_ignition_off,12,12,4.775,4.775,00,observed
