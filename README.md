@@ -45,4 +45,10 @@ Other independent work consulted: [AyemKaan/volvo-passthru-cem](https://github.c
 
 Do not upload VINs, credentials, security data, private configuration backups, proprietary firmware, vendor scripts or databases. Review diagnostic logs before sharing, even when a repository is private.
 
-This initial private baseline is intended for review before public release. Project-wide licensing is pending; no open-source license is granted by this draft. VCC is not affiliated with or endorsed by Volvo Cars. Do not treat experimental findings or catalog entries as authorization or instructions to program a vehicle.
+## License
+
+VCC's original code and documentation are released under the [MIT License](LICENSE).
+
+This is an experimental research project, not a finished diagnostic or programming application. VCC is not affiliated with or endorsed by Volvo Cars. Third-party materials are not covered by this license.
+
+Contributions, suggestions and independent verification are welcome!
