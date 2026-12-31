@@ -10,18 +10,21 @@ Reference vehicle: Volvo V50 D3, MY2012, MongoosePro JLR J2534. This is a resear
 
 | Research area | Status |
 | --- | --- |
-| CarConfig layout and checksum | Verified against two matching reads on our reference vehicle |
-| Automatic driving lights | Six native configuration values documented; mode 6 is an untested candidate |
+| CarConfig layout and checksum | Five matching VCC acquisitions; independently corroborated by 24 matching VIDA log records |
+| Automatic driving lights | Six native configuration values documented; mode 0x06 (DRL DA) is an offline-validated candidate, not vehicle-tested |
 | Twilight sensor and day/night decision | Observed on the reference vehicle |
 | Approach and Home Safe lighting | Separate timer fields identified |
 | Automatic conditional welcome lights | Unlock and wake behavior observed; native trigger not established |
 | Remote window closure | Already autonomous after a long press; stock timer configuration identified |
+| PJB normal-mode diagnostics | Read-only communication verified on the reference vehicle | 
+| Instrument-cluster needle sweep | Temporary factory gauge test observed; persistent feature unverified, research paused |
 | Permanent configuration changes | No validated write/recovery workflow; not implemented |
 
-The preferred route is native factory functionality: daylight parking lamps (rear lamps acceptable), dipped beams at night, lights off after ignition-off, no welcome lighting in daylight and welcome lighting at night, with the original switch left in its normal dipped-beam position. Dedicated DRLs are a secondary possibility if supported by the actual hardware. An external controller is a fallback research concept only. For window closure, retain existing protective functions.
+The preferred route is native factory functionality: daylight parking lamps (rear lamps acceptable), dipped beams at night, lights off after ignition-off, no welcome lighting in daylight and welcome lighting at night, with the original switch left in its normal dipped-beam position. The immediate test candidate is factory DRL functionality using the existing supported lamp hardware; parking lamps remain the long-term preference. Actual lamp behavior has not yet been verified. An external controller is a fallback research concept only. For window closure, retain existing protective functions.
 
 ## Findings
 
+- [31 December 2026 — P1 diagnostics and CarConfig research update](research/2026-12-31-p1-diagnostics-and-carconfig.md)
 - [29 December 2026 — P1 lighting and comfort research](research/2026-12-29-p1-lighting-and-comfort.md)
 - [Anonymized twilight diagnostic measurements](research/2026-12-29-twilight-results.csv)
 - [Offline catalog scan results](research/2026-12-29-catalog-scan-results.csv)
@@ -41,7 +44,7 @@ The [VIDA metadata scanners](tools/vida/README.md) are original PowerShell resea
 
 Record vehicle model, year, diagnostic variant, tooling, observed behavior, and whether a result was physically verified or inferred. Anonymized failed experiments are welcome too.
 
-Other independent work consulted: [AyemKaan/volvo-passthru-cem](https://github.com/AyemKaan/volvo-passthru-cem). VCC does not bundle its source code; see the research notes for the scope of comparison.
+Other independent work consulted: [AyemKaan/volvo-passthru-cem](https://github.com/AyemKaan/volvo-passthru-cem). VCC does not bundle its source code; see the research notes for the scope of comparison. Our technical exchanges contributed four read-only safety-review findings acknowledged in the upstream v2.30.02 release.
 
 Do not upload VINs, credentials, security data, private configuration backups, proprietary firmware, vendor scripts or databases. Review diagnostic logs before sharing, even when a repository is private.
 
